@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "urdf_hash": "fnv1a-8b6c9a44",
+  "robot": "my_robot",
+  "joints": [
+    {
+      "name": "Modulino_Movement_joint",
+      "type": "fixed",
+      "parent": "Raspberry_Pi_Pico_2_W",
+      "child": "Modulino_Movement",
+      "origin_xyz": [
+        0.075,
+        -0.038,
+        0
+      ],
+      "origin_rpy": [
+        0,
+        0,
+        0
+      ],
+      "bone_length_mm": 84.08
+    },
+    {
+      "name": "SG90_Micro_Servo_joint",
+      "type": "fixed",
+      "parent": "Raspberry_Pi_Pico_2_W",
+      "child": "SG90_Micro_Servo",
+      "origin_xyz": [
+        0.105,
+        -0.035,
+        0
+      ],
+      "origin_rpy": [
+        0,
+        0,
+        0
+      ],
+      "bone_length_mm": 110.68
+    },
+    {
+      "name": "SG90_Micro_Servo_2_joint",
+      "type": "fixed",
+      "parent": "Raspberry_Pi_Pico_2_W",
+      "child": "SG90_Micro_Servo_2",
+      "origin_xyz": [
+        0.119,
+        -0.035,
+        0
+      ],
+      "origin_rpy": [
+        0,
+        0,
+        0
+      ],
+      "bone_length_mm": 124.04
+    }
+  ],
+  "links": {
+    "Raspberry_Pi_Pico_2_W": {},
+    "Modulino_Movement": {},
+    "SG90_Micro_Servo": {},
+    "SG90_Micro_Servo_2": {}
+  }
+}
