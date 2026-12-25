@@ -1,64 +1,339 @@
 {
   "schema_version": 1,
-  "urdf_hash": "fnv1a-8b6c9a44",
+  "urdf_hash": "fnv1a-9e6daecc",
   "robot": "my_robot",
   "joints": [
     {
-      "name": "Modulino_Movement_joint",
+      "name": "pico_duck_1_2_joint",
       "type": "fixed",
-      "parent": "Raspberry_Pi_Pico_2_W",
-      "child": "Modulino_Movement",
+      "parent": "Base",
+      "child": "Raspberry_Pi_Pico_2_W",
       "origin_xyz": [
-        0.075,
-        -0.038,
+        0.0235,
+        -0.0057,
         0
       ],
       "origin_rpy": [
         0,
         0,
-        0
+        1.5708
       ],
-      "bone_length_mm": 84.08
+      "bone_length_mm": 24.18
     },
     {
-      "name": "SG90_Micro_Servo_joint",
+      "name": "Right_Foot_joint",
       "type": "fixed",
-      "parent": "Raspberry_Pi_Pico_2_W",
-      "child": "SG90_Micro_Servo",
+      "parent": "Base",
+      "child": "Right_Foot",
       "origin_xyz": [
-        0.105,
-        -0.035,
-        0
+        0.0451,
+        -0.0339,
+        0.0026
       ],
       "origin_rpy": [
         0,
-        0,
+        -1.5708,
         0
       ],
-      "bone_length_mm": 110.68
+      "bone_length_mm": 56.48
     },
     {
-      "name": "SG90_Micro_Servo_2_joint",
+      "name": "left_foot_base_joint",
       "type": "fixed",
-      "parent": "Raspberry_Pi_Pico_2_W",
-      "child": "SG90_Micro_Servo_2",
+      "parent": "Left_Foot",
+      "child": "left_foot_base",
       "origin_xyz": [
-        0.119,
-        -0.035,
+        0.007,
+        -0.004,
+        -0.0126
+      ],
+      "origin_rpy": [
+        -3.1416,
+        0,
+        -3.1416
+      ],
+      "bone_length_mm": 14.96
+    },
+    {
+      "name": "right_foot_base_joint",
+      "type": "fixed",
+      "parent": "Right_Foot",
+      "child": "right_foot_base",
+      "origin_xyz": [
+        0.007,
+        0.0034,
+        -0.0126
+      ],
+      "origin_rpy": [
+        -3.1416,
+        0,
+        -3.1416
+      ],
+      "bone_length_mm": 14.81
+    },
+    {
+      "name": "Left_Foot_joint",
+      "type": "fixed",
+      "parent": "Base",
+      "child": "Left_Foot",
+      "origin_xyz": [
+        0.0451,
+        0.0201,
+        0.0026
+      ],
+      "origin_rpy": [
+        0,
+        -1.5708,
         0
+      ],
+      "bone_length_mm": 49.44
+    },
+    {
+      "name": "Neck_joint",
+      "type": "revolute",
+      "parent": "Body",
+      "child": "Neck",
+      "origin_xyz": [
+        0.0207,
+        0.0216,
+        0.0051
+      ],
+      "origin_rpy": [
+        1.5708,
+        0,
+        -1.5708
+      ],
+      "bone_length_mm": 30.35,
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "limits": {
+        "min": -90,
+        "max": 90
+      },
+      "servo": {
+        "pin": "0",
+        "servo_min": 0,
+        "servo_max": 180,
+        "joint_min": -90,
+        "joint_max": 90
+      }
+    },
+    {
+      "name": "neck_servo_joint",
+      "type": "fixed",
+      "parent": "Neck",
+      "child": "neck_servo",
+      "origin_xyz": [
+        -0.0375,
+        0,
+        0.0049
+      ],
+      "origin_rpy": [
+        1.5708,
+        0,
+        1.5708
+      ],
+      "bone_length_mm": 37.82
+    },
+    {
+      "name": "head_chin",
+      "type": "fixed",
+      "parent": "Chin",
+      "child": "head",
+      "origin_xyz": [
+        0.017,
+        0.0231,
+        -0.0233
+      ],
+      "origin_rpy": [
+        3.1416,
+        0,
+        3.1416
+      ],
+      "bone_length_mm": 36.95
+    },
+    {
+      "name": "Mouth_joint",
+      "type": "revolute",
+      "parent": "Chin",
+      "child": "Mouth",
+      "origin_xyz": [
+        0.052,
+        0.0161,
+        -0.0203
+      ],
+      "origin_rpy": [
+        -2.7925,
+        0,
+        -3.1416
+      ],
+      "bone_length_mm": 58.1,
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "limits": {
+        "min": -90,
+        "max": 90
+      }
+    },
+    {
+      "name": "face_joint",
+      "type": "fixed",
+      "parent": "Chin",
+      "child": "face",
+      "origin_xyz": [
+        0.017,
+        -0.0379,
+        -0.0233
+      ],
+      "origin_rpy": [
+        -1.5708,
+        0,
+        3.1416
+      ],
+      "bone_length_mm": 47.63
+    },
+    {
+      "name": "Right_cache_joint",
+      "type": "fixed",
+      "parent": "Base",
+      "child": "Right_cache",
+      "origin_xyz": [
+        0.0141,
+        -0.0339,
+        0.0206
+      ],
+      "origin_rpy": [
+        -1.5708,
+        0,
+        3.1416
+      ],
+      "bone_length_mm": 42.1
+    },
+    {
+      "name": "Left_cache_joint",
+      "type": "fixed",
+      "parent": "Base",
+      "child": "Left_cache",
+      "origin_xyz": [
+        0.0141,
+        0.0201,
+        0.0206
+      ],
+      "origin_rpy": [
+        -1.5708,
+        0,
+        0
+      ],
+      "bone_length_mm": 32.05
+    },
+    {
+      "name": "Iris_joint",
+      "type": "fixed",
+      "parent": "face",
+      "child": "Iris",
+      "origin_xyz": [
+        0,
+        0.018,
+        -0.0008
       ],
       "origin_rpy": [
         0,
         0,
         0
       ],
-      "bone_length_mm": 124.04
+      "bone_length_mm": 18.02
+    },
+    {
+      "name": "Chin_joint",
+      "type": "revolute",
+      "parent": "neck_servo",
+      "child": "Chin",
+      "origin_xyz": [
+        0,
+        0.0142,
+        0.0081
+      ],
+      "origin_rpy": [
+        0,
+        0,
+        -1.5708
+      ],
+      "bone_length_mm": 16.35,
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "limits": {
+        "min": -90,
+        "max": 90
+      },
+      "servo": {
+        "pin": "1",
+        "servo_min": 0,
+        "servo_max": 180,
+        "joint_min": -90,
+        "joint_max": 90
+      }
+    },
+    {
+      "name": "Body_joint",
+      "type": "fixed",
+      "parent": "Base",
+      "child": "Body",
+      "origin_xyz": [
+        0.0231,
+        0.0137,
+        0.031
+      ],
+      "origin_rpy": [
+        1.5708,
+        0,
+        -1.5708
+      ],
+      "bone_length_mm": 41.02
+    },
+    {
+      "name": "neck_joint",
+      "type": "fixed",
+      "parent": "Body",
+      "child": "neck",
+      "origin_xyz": [
+        0.0208,
+        0.0133,
+        -0.0113
+      ],
+      "origin_rpy": [
+        0,
+        0,
+        0
+      ],
+      "bone_length_mm": 27.15
     }
   ],
   "links": {
     "Raspberry_Pi_Pico_2_W": {},
-    "Modulino_Movement": {},
-    "SG90_Micro_Servo": {},
-    "SG90_Micro_Servo_2": {}
+    "neck_servo": {},
+    "Base": {},
+    "Chin": {},
+    "Body": {},
+    "Right_Foot": {},
+    "Left_Foot": {},
+    "left_foot_base": {},
+    "right_foot_base": {},
+    "Neck": {},
+    "head": {},
+    "Mouth": {},
+    "face": {},
+    "Right_cache": {},
+    "Left_cache": {},
+    "Iris": {},
+    "neck": {}
   }
 }
